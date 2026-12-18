@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(.atomforge/metrics/evidence/**)",
+      "Edit(.atomforge/metrics/events.jsonl)",
+      "Read(evals/golden/**/hidden_tests/**)",
+      "Read(evals/golden/**/seeded_bugs/**)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.atomforge/scripts/af-toolcall-hook.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

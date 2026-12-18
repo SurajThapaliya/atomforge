@@ -1,0 +1,28 @@
+# backups produced by re-running setup in a target that is this repo (shouldn't happen, but)
+*.bak.*
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editors
+.vscode/
+.idea/
+.future-improvement/
+
+# release checksums are generated at release time (scripts/release/make-sums.sh)
+SHA256SUMS
+SHA256SUMS.sig
+
+# python bytecode
+__pycache__/
+*.pyc
+
+.more-info/
+# lint / type-check caches
+.mypy_cache/
+.ruff_cache/
+
+# local secrets (GitHub token etc.)
+.secret/

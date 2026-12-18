@@ -1,0 +1,63 @@
+# AtomForge — CI verifier of record (GitHub Actions).
+#
+# Copy to .github/workflows/atomforge-verify.yml in the target project, then in branch
+# protection: require this check, require code-owner review (see CODEOWNERS.example), and
+# block direct pushes. Local evidence is advisory; THIS run on a clean checkout is the record.
+#
+# Everything that decides pass/fail (test command, gate scripts) is read from the BASE branch,
+# so a pull request cannot weaken its own gate (e.g. by setting testRunner to `true`).
+#
+# Before use: pin every `uses:` to a full commit SHA (supply-chain hygiene) and add your
+# stack's setup step. Test on a non-production repository first.
+name: atomforge-verify
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4          # pin: replace @v4 with the full commit SHA
+        with: { fetch-depth: 0, persist-credentials: false }
+      # - uses: actions/setup-node@v4 / actions/setup-python@v5 ... (your stack; pin SHAs)
+      - name: Load the gate from the base branch (not from the PR)
+        env: { BASE_REF: "${{ github.base_ref }}" }
+        run: |
+          set -euo pipefail
+          GATE="$RUNNER_TEMP/af-base"; mkdir -p "$GATE"
+          if git cat-file -e "origin/$BASE_REF:.atomforge/state.json" 2>/dev/null; then
+            git show "origin/$BASE_REF:.atomforge/state.json" > "$GATE/state.json"
+            for f in af.py af_lib.py af_gate.py af_redact.py af_extract.py af_review.py af_state.py af_recover.py af_hitl.py af_security.py af_testq.py af_pr.py af_verify.py af_metrics.py state.schema.json; do
+              git show "origin/$BASE_REF:.atomforge/scripts/$f" > "$GATE/$f" 2>/dev/null || rm -f "$GATE/$f"
+            done
+          else
+            echo "::warning::base branch has no .atomforge/ yet (first setup PR): using the PR's own copy"
+            cp .atomforge/state.json "$GATE/state.json"
+            cp .atomforge/scripts/*.py "$GATE/" 2>/dev/null || true
+          fi
+          echo "AF_GATE=$GATE" >> "$GITHUB_ENV"
+      - name: Clean re-run of the test runner (command taken from the base branch)
+        run: |
+          RUNNER=$(python3 -c "import json,sys;s=json.load(open(sys.argv[1],encoding='utf-8-sig'));print((s.get('metrics') or {}).get('testRunnerRaw') or s.get('testRunner') or '')" "$AF_GATE/state.json")
+          if [ -z "$RUNNER" ]; then echo "::error::no testRunner on the base branch"; exit 1; fi
+          echo "test runner (from base): $RUNNER"
+          bash -c "$RUNNER"
+      - name: Block unresolved HIGH review findings (OPEN or APPROVED-not-FIXED, Final severity wins)
+        run: |
+          if [ -f "$AF_GATE/af.py" ]; then python3 "$AF_GATE/af.py" --root . check-high
+          else echo "::error::af.py missing on the base branch; re-run AtomForge setup"; exit 1; fi
+      - name: Dependency policy for the whole PR (pinned, license allowed, approved by a human)
+        env: { BASE_REF: "${{ github.base_ref }}" }
+        run: python3 "$AF_GATE/af.py" --root . deps-check --base "origin/$BASE_REF"
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2   # pin: full commit SHA. Org repos need GITLEAKS_LICENSE.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify agent claims against evidence (only if evidence is committed)
+        if: hashFiles('.atomforge/metrics/events.jsonl') != ''
+        run: python3 "$AF_GATE/af_verify.py" --root . --ci
+      - name: Metrics summary
+        if: always() && hashFiles('.atomforge/metrics/events.jsonl') != ''
+        run: |
+          [ -f "$AF_GATE/af_metrics.py" ] && \
+            python3 "$AF_GATE/af_metrics.py" --since "30 days ago" >> "$GITHUB_STEP_SUMMARY" || true

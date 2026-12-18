@@ -1,0 +1,44 @@
+AtomForge — Proprietary Software License
+
+Copyright (c) 2026 Suraj Thapaliya <SurajThapaliya@gmail.com>
+All rights reserved.
+
+AtomForge, including its source code, scripts, command definitions, skills, templates,
+agent prompts, documentation and every other file in this repository (the "Software"), is
+the proprietary property of Suraj Thapaliya (the "Author"). The Software is NOT open source.
+
+1. NO LICENSE WITHOUT PERMISSION. No right or license to use, install, set up, run, copy,
+   modify, merge, publish, distribute, sublicense, sell, host, or create derivative works
+   of the Software is granted, by implication, estoppel or otherwise, except under a
+   separate, prior written permission signed or sent by the Author.
+
+2. AUTHORIZED SETUP ONLY. The Software may be installed into, or used to govern, a project
+   only (a) by the Author personally, or (b) by a person or organization the Author has
+   authorized in writing, and then only within the scope, projects and time period that
+   written permission names.
+
+3. NO REDISTRIBUTION. You may not share, publish, upload, mirror, or otherwise make the
+   Software or any part of it available to any third party, including inside a public or
+   private repository, package, container image, or AI-agent configuration, without the
+   Author's prior written permission.
+
+4. CONFIDENTIALITY. If you have received a copy of the Software, you must keep it
+   confidential, use it only as the Author has permitted, and delete every copy on the
+   Author's request or when your permission ends.
+
+5. OWNERSHIP. The Author keeps all right, title and interest in the Software, including all
+   intellectual property rights. Every copy, including a partial copy, must keep this
+   notice intact.
+
+6. TERMINATION. Any permission granted ends automatically if you breach this license. On
+   termination you must stop using the Software and destroy all copies in your possession.
+
+7. NO WARRANTY. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+8. LIMITATION OF LIABILITY. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR
+   OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+   OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+To request permission, a setup, or a license: Suraj Thapaliya <SurajThapaliya@gmail.com>.

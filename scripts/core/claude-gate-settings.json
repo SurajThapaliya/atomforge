@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(.atomforge/active.json)",
+      "Edit(.atomforge/audit.jsonl)",
+      "Edit(.atomforge/scripts/**)",
+      "Edit(.atomforge/ci/**)",
+      "Edit(.atomforge/commands/**)",
+      "Edit(.atomforge/master-instructions.md)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.atomforge/scripts/af_gate.py"
+          }
+        ]
+      }
+    ]
+  }
+}

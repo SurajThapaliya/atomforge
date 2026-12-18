@@ -1,0 +1,48 @@
+# AtomForge framework CI (P1-6): lint, the test suites, PowerShell 7 + sh/ps1 parity, bash 3.2.
+# Before enabling: pin every `uses:` to a full commit SHA (supply-chain hygiene).
+name: framework-ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4            # pin to a full commit SHA
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5        # pin to a full commit SHA
+        with: { python-version: "3.12" }
+      - name: Install linters (pinned versions)
+        run: pip install "ruff==0.17.7" "mypy==2.4.1" "shellcheck-py==0.11.0.1"
+      - name: shellcheck
+        run: |
+          shellcheck -S warning bootstrap.sh scripts/metrics/*.sh scripts/release/*.sh
+          shellcheck -S error tests/*.sh tests/ps1/*.sh
+      - name: ruff (syntax errors + pyflakes)
+        run: ruff check --select E9,F scripts tests
+      - name: mypy
+        run: mypy --ignore-missing-imports scripts/core/*.py scripts/metrics/*.py
+      - name: doc invariants
+        run: python3 tests/doc_lint.py
+
+  suites:
+    # The human-approval tests drive a pty with BSD `script` syntax: macOS runner.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4            # pin to a full commit SHA
+        with: { persist-credentials: false }
+      - name: Test suites (no network, synthetic data, no model calls)
+        run: bash tests/run_all.sh
+
+  docker-suites:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4            # pin to a full commit SHA
+        with: { persist-credentials: false }
+      - name: PowerShell 7 scenarios + sh/ps1 parity
+        run: bash tests/ps1/run.sh
+      - name: bootstrap.sh under bash 3.2
+        run: bash tests/bash32.sh

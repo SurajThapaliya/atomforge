@@ -1,0 +1,35 @@
+# AtomForge — set MERGED after a pull request lands (GitHub Actions).
+#
+# Copy to .github/workflows/atomforge-merged.yml in the target project. On every push to the
+# default branch it runs `af.py mark-merged --all`: each COMMITTED atom/finding whose
+# `[atom-NN]` / `[finding-NN]` commit is now on the branch becomes MERGED (state.json, doc
+# Status line, transitions.jsonl), and the bot commits that back.
+#
+# The agent never sets MERGED (the gate hook refuses `mark-merged`; `af.py transition` refuses
+# MERGED). Before use: pin every `uses:` to a full commit SHA, give the workflow a token that
+# may push to the default branch (or open a PR instead if direct pushes are blocked), and test
+# on a non-production repository first.
+name: atomforge-merged
+on:
+  push:
+    branches: [main]          # your default branch
+permissions:
+  contents: write
+jobs:
+  mark-merged:
+    if: "!contains(github.event.head_commit.message, '[atomforge-bot]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4          # pin: replace @v4 with the full commit SHA
+        with: { fetch-depth: 0 }
+      - name: Mark merged units
+        run: |
+          set -euo pipefail
+          CI=true python3 .atomforge/scripts/af.py mark-merged --all --branch HEAD
+          if ! git diff --quiet; then
+            git config user.name "atomforge-bot"
+            git config user.email "atomforge-bot@users.noreply.github.com"
+            git add .atomforge/state.json .atomforge/transitions.jsonl docs/
+            git commit -m "chore: mark merged units [atomforge-bot] [skip ci]"
+            git push
+          fi

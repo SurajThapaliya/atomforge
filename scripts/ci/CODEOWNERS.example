@@ -1,0 +1,11 @@
+# AtomForge gate inputs: a change to any of these needs a code-owner approval.
+# Copy to .github/CODEOWNERS, replace the placeholder teams with your own, and enable
+# "Require review from Code Owners" in branch protection (without it this file does nothing).
+/.atomforge/          @your-org/platform-owners
+/docs/guardrails/     @your-org/security-compliance
+/docs/guardrails/org-compliance.md   @your-org/compliance
+/docs/atoms/reviews/  @your-org/security-reviewers
+/docs/db-schema.md    @your-org/data-owners
+/.github/             @your-org/platform-owners
+/.claude/             @your-org/platform-owners
+/CLAUDE.md            @your-org/platform-owners

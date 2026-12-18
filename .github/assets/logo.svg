@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="708" height="930" viewBox="0 0 708 930" role="img" aria-label="AtomForge">
+<title>AtomForge</title>
+<svg x="0" y="0" width="708" height="930" viewBox="8 34 708 930"><defs>
+    <linearGradient id="af-steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4456"/>
+      <stop offset="1" stop-color="#262d3a"/>
+    </linearGradient>
+    <linearGradient id="af-shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5ad1ff" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#5ad1ff"/>
+      <stop offset="1" stop-color="#5ad1ff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="af-front"><rect x="234" y="600" width="262" height="400"/></clipPath>
+  </defs>
+
+  <!-- Orbits: back half (behind sparks and anvil) -->
+  <g id="af-orbits-back" fill="none" stroke="#2f6bef" stroke-width="15">
+    <ellipse cx="365" cy="640" rx="345" ry="100" transform="rotate(22 365 640)"/>
+    <ellipse cx="365" cy="640" rx="345" ry="100" transform="rotate(-22 365 640)"/>
+  </g>
+
+  <!-- Data pixels rising from the forge -->
+  <g id="af-pixels">
+    <g stroke-width="5" fill="none">
+      <path stroke="#2f6bef" d="M255 232L285 205L315 175M250 325L285 355M400 420L432 390"/>
+      <path stroke="#f2601f" d="M290 265L315 292M405 328L432 300L465 270L493 240"/>
+    </g>
+    <g fill="#2f6bef">
+      <rect x="437" y="99" width="26" height="26"/>
+      <rect x="452" y="257" width="26" height="26"/>
+      <rect x="271" y="341" width="28" height="28"/>
+      <rect x="387" y="407" width="26" height="26"/>
+      <rect x="243" y="220" width="24" height="24"/>
+      <rect x="303" y="163" width="24" height="24"/>
+      <rect x="274" y="194" width="22" height="22"/>
+      <rect x="159" y="371" width="18" height="18"/>
+      <rect x="423" y="381" width="18" height="18"/>
+      <rect x="241" y="316" width="18" height="18"/>
+      <rect x="249" y="107" width="26" height="26" transform="rotate(45 262 120)"/>
+      <rect x="586" y="326" width="28" height="28" transform="rotate(45 600 340)"/>
+      <rect x="100" y="201" width="14" height="14" transform="rotate(45 107 208)"/>
+    </g>
+    <g fill="#1e3a8a">
+      <rect x="340" y="105" width="14" height="14"/>
+      <rect x="458" y="173" width="14" height="14"/>
+      <rect x="488" y="201" width="14" height="14"/>
+      <rect x="309" y="228" width="14" height="14"/>
+      <rect x="183" y="258" width="14" height="14"/>
+      <rect x="215" y="258" width="14" height="14"/>
+      <rect x="215" y="288" width="14" height="14"/>
+      <rect x="340" y="198" width="14" height="14"/>
+      <rect x="520" y="268" width="14" height="14"/>
+      <rect x="488" y="293" width="14" height="14"/>
+      <rect x="458" y="321" width="14" height="14"/>
+      <rect x="363" y="351" width="14" height="14"/>
+      <rect x="458" y="351" width="14" height="14"/>
+      <rect x="363" y="381" width="14" height="14"/>
+      <rect x="538" y="391" width="14" height="14"/>
+      <rect x="331" y="405" width="14" height="14"/>
+      <rect x="313" y="471" width="12" height="12"/>
+      <rect x="389" y="499" width="12" height="12"/>
+    </g>
+    <g fill="#f2601f">
+      <rect x="336" y="136" width="18" height="18"/>
+      <rect x="183" y="226" width="14" height="14"/>
+      <rect x="281" y="256" width="18" height="18"/>
+      <rect x="306" y="283" width="18" height="18"/>
+      <rect x="248" y="288" width="14" height="14"/>
+      <rect x="484" y="231" width="18" height="18"/>
+      <rect x="421" y="291" width="18" height="18"/>
+      <rect x="396" y="319" width="18" height="18"/>
+      <rect x="425" y="353" width="14" height="14"/>
+      <rect x="358" y="45" width="14" height="14" transform="rotate(45 365 52)"/>
+      <rect x="393" y="203" width="18" height="18" transform="rotate(45 402 212)"/>
+      <rect x="563" y="198" width="14" height="14" transform="rotate(45 570 205)"/>
+      <rect x="98" y="306" width="28" height="28" transform="rotate(45 112 320)"/>
+    </g>
+  </g>
+
+  <!-- Sparks and lightning -->
+  <g id="af-sparks" fill="#f2601f">
+    <path d="M195 318L288 420L256 426L318 548L224 446L254 440Z"/>
+    <path d="M515 366L466 466L498 462L424 552L476 448L444 452Z"/>
+    <path d="M118 412L184 442L172 452Z"/>
+    <path d="M590 416L536 452L528 442Z"/>
+    <path d="M378 436L384 512L370 512Z"/>
+    <path d="M296 370L306 384L300 386Z"/>
+    <!-- burst at the strike point -->
+    <path d="M365 616L196 574L372 604Z"/>
+    <path d="M365 616L262 540L374 606Z"/>
+    <path d="M362 616L322 528L374 610Z"/>
+    <path d="M360 614L356 512L372 614Z"/>
+    <path d="M358 612L398 520L372 616Z"/>
+    <path d="M356 610L452 536L370 618Z"/>
+    <path d="M358 606L540 532L368 618Z"/>
+    <path d="M360 604L556 566L366 620Z"/>
+    <path d="M436 562L520 520L500 548L548 538L440 576Z"/>
+    <circle cx="190" cy="540" r="6"/>
+    <circle cx="548" cy="572" r="6"/>
+  </g>
+  <g fill="#1e3a8a">
+    <circle cx="254" cy="524" r="6"/>
+    <circle cx="472" cy="526" r="6"/>
+  </g>
+
+  <!-- Anvil -->
+  <g id="af-anvil" stroke-linejoin="round">
+    <path fill="url(#af-steel)" stroke="#1b2130" stroke-width="8"
+          d="M20 642L215 626V612H515V626L704 630L692 664Q610 692 515 708L478 760Q470 820 516 868L546 900V956H412Q366 906 318 956H184V900L214 868Q260 820 252 760L215 748Q112 710 20 642Z"/>
+    <!-- face plate -->
+    <path fill="#2e3646" stroke="#1b2130" stroke-width="5"
+          d="M232 630H498V760Q490 830 530 880V940H420Q366 892 310 940H200V880Q240 830 232 760Z"/>
+    <!-- horn highlight -->
+    <path fill="url(#af-shine)" d="M80 648L200 640V652L96 656Z"/>
+    <!-- circuit traces -->
+    <g stroke="#6b768a" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M365 650V900M365 690L322 648M365 690L408 648M365 700L300 680L262 650M365 700L430 680L468 650"/>
+      <path d="M365 740L290 720L258 740M365 740L440 720L472 740M365 840L300 830L270 860M365 840L430 830L460 860"/>
+      <path d="M340 870V900M390 870V900M300 880V905M430 880V905"/>
+      <path d="M215 668H120L100 680M215 690H160M515 668H620L640 680M515 690H570"/>
+    </g>
+    <g fill="#2e3646" stroke="#6b768a" stroke-width="4">
+      <circle cx="262" cy="650" r="7"/><circle cx="468" cy="650" r="7"/>
+      <circle cx="300" cy="680" r="7"/><circle cx="430" cy="680" r="7"/>
+      <circle cx="258" cy="740" r="7"/><circle cx="472" cy="740" r="7"/>
+      <circle cx="270" cy="860" r="7"/><circle cx="460" cy="860" r="7"/>
+      <circle cx="300" cy="905" r="6"/><circle cx="430" cy="905" r="6"/>
+      <circle cx="340" cy="900" r="6"/><circle cx="390" cy="900" r="6"/>
+      <circle cx="100" cy="680" r="6"/><circle cx="640" cy="680" r="6"/>
+      <circle cx="160" cy="690" r="6"/><circle cx="570" cy="690" r="6"/>
+      <circle cx="365" cy="650" r="9"/>
+    </g>
+  </g>
+
+  <!-- Orbits: front half (crossing over the anvil face) -->
+  <g id="af-orbits-front" fill="none" stroke="#2f6bef" stroke-width="15" clip-path="url(#af-front)">
+    <ellipse cx="365" cy="640" rx="345" ry="100" transform="rotate(22 365 640)"/>
+    <ellipse cx="365" cy="640" rx="345" ry="100" transform="rotate(-22 365 640)"/>
+  </g>
+  <g id="af-nodes" fill="#2f6bef">
+    <circle cx="322" cy="648" r="9"/>
+    <circle cx="408" cy="648" r="9"/>
+    <circle cx="365" cy="747" r="15"/>
+    <circle cx="365" cy="840" r="12"/>
+    <circle cx="124" cy="481" r="24"/>
+    <circle cx="653" cy="793" r="24"/>
+  </g></svg>
+</svg>
